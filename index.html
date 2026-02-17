@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيد ميلاد سعيد يا أختي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ffe6ea 0%, #ffc0cb 100%);
+            font-family: 'Tajawal', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* حاوية الرسالة */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.2);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            z-index: 10;
+            border: 2px solid #fff0f5;
+            position: relative;
+            animation: popIn 1s ease-out;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        h1 {
+            color: #d63384;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+        }
+
+        p {
+            color: #555;
+            line-height: 1.8;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+
+        .highlight {
+            color: #d63384;
+            font-weight: bold;
+        }
+
+        /* زر إعادة الاحتفال */
+        button {
+            background-color: #ff69b4;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+            transition: transform 0.2s;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            background-color: #ff1493;
+        }
+
+        /* تنسيق البالونات */
+        .balloon {
+            position: absolute;
+            bottom: -100px;
+            width: 50px;
+            height: 65px;
+            background-color: #ffb7b2;
+            border-radius: 50%;
+            opacity: 0.9;
+            animation: floatUp 6s linear forwards;
+            z-index: 1;
+        }
+
+        .balloon::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 10px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            transform: rotate(45deg);
+        }
+
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 40px;
+            background: rgba(0,0,0,0.2);
+        }
+
+        @keyframes floatUp {
+            0% { bottom: -100px; transform: translateX(0); }
+            50% { transform: translateX(20px); }
+            100% { bottom: 120vh; transform: translateX(-20px); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>عيد ميلاد سعيد! 🎉</h1>
+        <p>
+            إلى <span class="highlight">أختي الكبيرة</span>، وحبيبة قلبي، ومقام أمي الثانية.<br>
+            كل عام وأنتِ السند الذي لا يميل، والنور الذي يضيء حياتنا.<br>
+            كبرتِ عاماً، وزاد قلبي حباً لكِ أعواماً.<br>
+            يا رب تكون سنة خير وفرح وتحقيق لكل أمانيكِ يا أجمل وردة في بستان عائلتنا.
+        </p>
+        <button onclick="celebrate()">احتفلي معي 🎂</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        // تشغيل الاحتفال عند فتح الصفحة
+        window.onload = function() {
+            celebrate();
+            startBalloons();
+        };
+
+        function celebrate() {
+            // تشغيل المفرقعات (Fireworks)
+            var duration = 3 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            var random = function(min, max) { return Math.random() * (max - min) + min; }
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+
+                var particleCount = 50 * (timeLeft / duration);
+                // مفرقعات وردية وذهبية
+                confetti(Object.assign({}, defaults, {
+                    particleCount,
+                    origin: { x: random(0.1, 0.3), y: Math.random() - 0.2 },
+                    colors: ['#ff69b4', '#ff1493', '#ffd700', '#ffffff']
+                }));
+                confetti(Object.assign({}, defaults, {
+                    particleCount,
+                    origin: { x: random(0.7, 0.9), y: Math.random() - 0.2 },
+                    colors: ['#ff69b4', '#ff1493', '#ffd700', '#ffffff']
+                }));
+            }, 250);
+        }
+
+        // دالة إنشاء البالونات
+        function startBalloons() {
+            setInterval(createBalloon, 500);
+        }
+
+        function createBalloon() {
+            const balloon = document.createElement('div');
+            balloon.classList.add('balloon');
+
+            // درجات الوردي
+            const colors = ['#ffc0cb', '#ffb6c1', '#ff69b4', '#ff1493', '#db7093'];
+            balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+
+            // موقع عشوائي
+            balloon.style.left = Math.random() * 100 + 'vw';
+
+            // حجم عشوائي بسيط لتبدو طبيعية
+            let size = Math.random() * 20 + 40; // 40px to 60px
+            balloon.style.width = size + 'px';
+            balloon.style.height = (size * 1.2) + 'px';
+
+            document.body.appendChild(balloon);
+
+            // حذف البالون بعد انتهاء الحركة لتخفيف الضغط
+            setTimeout(() => {
+                balloon.remove();
+            }, 6000);
+        }
+    </script>
+</body>
+</html>
